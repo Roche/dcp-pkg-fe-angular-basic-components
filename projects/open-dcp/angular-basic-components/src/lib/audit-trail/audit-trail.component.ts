@@ -147,6 +147,8 @@ export enum ActionEnum {
     .odcp-audit-trail-manager {
 
       margin-top: 40px !important;
+      padding-top: 10px !important;
+      max-height: calc(100dvh - 45px) !important;
 
       .header {
         display: flex;
