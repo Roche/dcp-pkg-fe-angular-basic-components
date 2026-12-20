@@ -15,3 +15,4 @@ export * from './lib/treeview/treeview.component';
 export * from './lib/gxp-icon/gxp-icon.component';
 export * from './lib/side-panel/side-panel.component';
 export * from './lib/audit-trail/audit-trail.component';
+export * from './lib/progressbar/progressbar.component';

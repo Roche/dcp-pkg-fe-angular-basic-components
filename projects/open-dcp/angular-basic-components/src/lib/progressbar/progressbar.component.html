@@ -1,0 +1,16 @@
+<div class="dc-progressbar">
+  <div class="timeline">
+    <ng-container *ngFor="let step of stepper.steps; let isFirst = first; let i = index">
+      <div *ngIf="!isFirst" class="line" [class.active]="stepper.selectedIndex >= i">
+      </div>
+      <div class="point" [class.active]="stepper.selectedIndex >= i">
+      </div>
+    </ng-container>
+  </div>
+  <div class="titles">
+    <div *ngFor="let step of stepper.steps">
+      <ng-container  [ngTemplateOutlet]="step.stepLabel && step.stepLabel.template">
+      </ng-container>
+    </div>
+  </div>
+</div>

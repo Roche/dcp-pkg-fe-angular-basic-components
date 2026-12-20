@@ -1,6 +1,6 @@
 {
   "name": "angular-basic-components",
-  "version": "17.1.15",
+  "version": "17.3.0",
   "scripts": {
     "ng": "ng",
     "prestart": "npm install",
@@ -24,8 +24,9 @@
     "@angular/platform-browser": "^17.3.0",
     "@angular/platform-browser-dynamic": "^17.3.0",
     "@angular/router": "^17.3.0",
-    "@open-dcp/angular-styles": ">=17.0.41",
+    "@open-dcp/angular-styles": ">=17.2.0",
     "@open-dcp/styles": ">=0.1.27",
+    "@open-dcp/utilities": ">=1.1.4",
     "esbuild": "0.25.0",
     "http-proxy-middleware": "2.0.9",
     "on-headers": "1.1.0",
@@ -33,7 +34,6 @@
     "storybook-addon-angular-router": "^1.10.1",
     "tmp": "0.2.4",
     "tslib": "^2.3.0",
-    "underscore": "^1.13.7",
     "webpack-dev-server": "5.2.2",
     "zone.js": "~0.14.3"
   },
@@ -51,7 +51,6 @@
     "@storybook/blocks": "^8.6.14",
     "@storybook/test": "^8.6.14",
     "@types/jasmine": "~5.1.0",
-    "@types/underscore": "^1.13.0",
     "brace-expansion": "^2.1.8",
     "css-loader": "^7.1.2",
     "esbuild": "0.25.0",

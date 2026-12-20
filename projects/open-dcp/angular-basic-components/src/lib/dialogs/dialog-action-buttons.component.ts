@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
 import {MatDialogActions} from '@angular/material/dialog';
-import {TranslateModule} from '@ngx-translate/core';
 import {NgIf} from '@angular/common';
 import {TextButtonComponent} from "../buttons/text-button/text-button.component";
 import {A11yModule} from "@angular/cdk/a11y";
+import {OdcpTranslatePipe} from '../translate/odcp-translate.pipe';
 /**
  * A reusable action bar for dialogs featuring "Cancel" and "Save" functionality.
  * Designed to be placed at the bottom of a Material Dialog.
@@ -19,7 +19,7 @@ import {A11yModule} from "@angular/cdk/a11y";
   imports: [
     MatDialogActions,
     TextButtonComponent,
-    TranslateModule,
+    OdcpTranslatePipe,
     NgIf,
     A11yModule
   ],
@@ -29,7 +29,7 @@ import {A11yModule} from "@angular/cdk/a11y";
                         [disabled]="disabledCancel"
                         *ngIf="showCancel"
                         [color]="undefined"
-                        (click)="close()">{{ cancelText | translate }}
+                        (click)="close()">{{ cancelText | odcpTranslate }}
       </odcp-text-button>
       <odcp-text-button color="primary"
                         cdkTrapFocus
@@ -37,7 +37,7 @@ import {A11yModule} from "@angular/cdk/a11y";
                         [disabled]="disabledSave"
                         class="flex-grow-1"
                         (click)="save()">
-        {{ saveText | translate }}
+        {{ saveText | odcpTranslate }}
       </odcp-text-button>
     </mat-dialog-actions>`,
   styles: `

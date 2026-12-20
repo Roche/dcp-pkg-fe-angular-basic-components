@@ -1,6 +1,5 @@
 import {Component, Input} from '@angular/core';
 import {NgClass, NgIf} from "@angular/common";
-import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'odcp-gxp-icon',
@@ -21,7 +20,6 @@ import {TranslateModule} from "@ngx-translate/core";
   `,
   imports: [
     NgClass,
-    TranslateModule,
     NgIf
   ],
   styles: `.gxp-label--small {

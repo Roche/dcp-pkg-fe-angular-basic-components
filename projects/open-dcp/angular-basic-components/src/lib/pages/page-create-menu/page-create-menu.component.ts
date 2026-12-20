@@ -1,9 +1,9 @@
 import {Component, Input, OnChanges, SimpleChanges} from '@angular/core';
 import {MatButton} from "@angular/material/button";
 import {MatTooltip} from "@angular/material/tooltip";
-import {TranslateModule} from "@ngx-translate/core";
 import {RouterLink} from "@angular/router";
 import {NgForOf, NgIf} from "@angular/common";
+import {OdcpTranslatePipe} from "../../translate/odcp-translate.pipe";
 
 export interface CreateMenuButtonsModel {
   title: string;
@@ -27,7 +27,7 @@ export interface CreateMenuSetupModel {
   imports: [
     MatButton,
     MatTooltip,
-    TranslateModule,
+    OdcpTranslatePipe,
     RouterLink,
     NgIf,
     NgForOf
@@ -41,12 +41,12 @@ export interface CreateMenuSetupModel {
             mat-button
             color="primary"
             class="mr-3"
-            [matTooltip]="button?.tooltip || '' | translate"
+            [matTooltip]="button?.tooltip || '' | odcpTranslate"
             matTooltipPosition="above"
             [disabled]="disabled"
             (click)="button.click ? button.click(button) : ''"
             [routerLink]="button.routerLink">
-            {{ button.title | translate }}
+            {{ button.title | odcpTranslate }}
           </button>
         </ng-container>
       </ng-container>

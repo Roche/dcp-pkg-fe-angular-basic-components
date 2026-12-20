@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Output} from '@angular/core';
-import {TranslateModule} from '@ngx-translate/core';
 import {MatIconModule} from '@angular/material/icon';
+import {OdcpTranslatePipe} from '../translate/odcp-translate.pipe';
 
 /**
  * Reusable close ("X") button for the top-right corner of a dialog.
@@ -13,14 +13,14 @@ import {MatIconModule} from '@angular/material/icon';
   selector: 'odcp-dialog-close-button',
   standalone: true,
   imports: [
-    TranslateModule,
+    OdcpTranslatePipe,
     MatIconModule
   ],
   template: `
     <button
       type="button"
       class="odcp-dialog-close-button"
-      [attr.aria-label]="'CLOSE' | translate"
+      [attr.aria-label]="'CLOSE' | odcpTranslate"
       (click)="closed.emit()"
     >
       <mat-icon>close</mat-icon>

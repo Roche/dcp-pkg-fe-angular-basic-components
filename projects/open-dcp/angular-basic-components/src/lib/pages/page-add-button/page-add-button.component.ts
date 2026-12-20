@@ -1,9 +1,8 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {TranslateModule} from "@ngx-translate/core";
 import {MatButton} from "@angular/material/button";
 import {RouterLink} from "@angular/router";
 import {MatTooltip} from "@angular/material/tooltip";
-import {MatIcon} from "@angular/material/icon";
+import {OdcpTranslatePipe} from "../../translate/odcp-translate.pipe";
 
 export interface AddMenuButtonsModel {
   title: string;
@@ -19,17 +18,16 @@ export interface AddMenuButtonsModel {
   standalone: true,
   styleUrls: [],
   imports: [
-    TranslateModule,
+    OdcpTranslatePipe,
     MatButton,
     RouterLink,
-    MatTooltip,
-    MatIcon
+    MatTooltip
   ],
   template: `
     <button mat-flat-button
             class="page-create-menu_button-show-extra"
             color=''
-            [matTooltip]="buttonSetup.title | translate"
+            [matTooltip]="buttonSetup.title | odcpTranslate"
             matTooltipPosition="above"
             [routerLink]="buttonSetup.routerLink">
       +<!--<mat-icon>add</mat-icon>-->

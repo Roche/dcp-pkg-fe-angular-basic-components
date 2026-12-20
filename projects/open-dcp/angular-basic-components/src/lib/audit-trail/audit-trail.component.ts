@@ -1,10 +1,11 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenavModule } from '@angular/material/sidenav';
 import { uiStore } from '@open-dcp/services';
 import { lastValueFrom } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { ODCPRequestService } from '../dc-request.service';
+import { OdcpTranslatePipe } from '../translate/odcp-translate.pipe';
 import { HttpClient } from '@angular/common/http';
 import { MatIcon } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -39,24 +40,23 @@ export enum ActionEnum {
   imports: [
     CommonModule,
     MatChipsModule,
-    MatDrawer,
     MatIcon,
     MatProgressSpinnerModule,
     MatSidenavModule,
     MatTooltipModule,
-    TranslateModule
+    OdcpTranslatePipe
   ],
   template: `
     <div class="odcp-audit-trail-manager p-3">
       <div class="header ph-3 pt-1">
         <span class="pl-3 ">
-          {{ titleText | translate }}
+          {{ titleText | odcpTranslate }}
         </span>
         <div class="action-container">
           <mat-icon
             *ngIf="allowDownloadCsv"
             (click)="downloadCsv()"
-            [matTooltip]="downloadCsvText | translate"
+            [matTooltip]="downloadCsvText | odcpTranslate"
             class="pointer">file_download</mat-icon>
         </div>
       </div>
@@ -92,7 +92,7 @@ export enum ActionEnum {
               *ngIf="audit?.ActionType?.toLowerCase() === actionEnum.Create"
               [innerHTML]="
                 'AUDIT_TRAIL_DESCRIPTION_CREATE'
-                  | translate
+                  | odcpTranslate
                     : {
                         field: audit?.Field,
                         newValue: audit?.NewValue || (audit?.NewValue === null ? 'NULL' : (audit?.NewValue === '' ? 'EMPTY' : '')),
@@ -107,7 +107,7 @@ export enum ActionEnum {
               *ngIf="audit?.ActionType?.toLowerCase() === actionEnum.Update"
               [innerHTML]="
                 'AUDIT_TRAIL_DESCRIPTION_UPDATE'
-                  | translate
+                  | odcpTranslate
                     : {
                         field: audit?.Field,
                         oldValue: audit?.OldValue || (audit?.OldValue === null ? 'NULL' : (audit?.OldValue === '' ? 'EMPTY' : '')),
@@ -128,7 +128,7 @@ export enum ActionEnum {
                   ? 'AUDIT_TRAIL_DESCRIPTION_DELETE'
                   : 'AUDIT_TRAIL_DESCRIPTION_DELETE_NO_VALUE'
                 )
-                  | translate
+                  | odcpTranslate
                     : {
                         field: audit?.Field,
                         oldValue: audit?.OldValue || (audit?.OldValue === null ? 'NULL' : (audit?.OldValue === '' ? 'EMPTY' : '')),

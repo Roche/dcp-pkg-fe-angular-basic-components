@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
-import { TranslateModule } from '@ngx-translate/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { OdcpTranslatePipe } from '../translate/odcp-translate.pipe';
 
 @Component({
   selector: 'odcp-side-panel',
@@ -12,11 +12,10 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   imports: [
     CommonModule,
     MatChipsModule,
-    MatDrawer,
     MatIcon,
     MatSidenavModule,
     MatTooltipModule,
-    TranslateModule
+    OdcpTranslatePipe
   ],
   template: `
     <mat-sidenav-container #sidenavContainer>
@@ -25,7 +24,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         <div class="action-container">
           <mat-icon
             (click)="onClose()"
-            [matTooltip]="'CLOSE' | translate"
+            [matTooltip]="'CLOSE' | odcpTranslate"
             class="pointer close-help-button"
             >close</mat-icon>
         </div>

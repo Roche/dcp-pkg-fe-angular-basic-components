@@ -4,7 +4,6 @@ import {
   MatDialogContent,
   MatDialogRef
 } from "@angular/material/dialog";
-import {TranslateModule} from "@ngx-translate/core";
 import {DialogActionButtons} from "../dialog-action-buttons.component";
 
 export interface ConfirmDialogData {
@@ -16,7 +15,6 @@ export interface ConfirmDialogData {
   standalone: true,
   imports: [
     MatDialogContent,
-    TranslateModule,
     DialogActionButtons,
 
   ],
